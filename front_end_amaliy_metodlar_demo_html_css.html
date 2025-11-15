@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Front-End amaliy metodlar — Demo</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,Arial,Helvetica,sans-serif}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#071126 0%, #051827 100%);color:#e6eef6;padding:24px}
+    header{display:flex;gap:16px;align-items:center}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:4px 0 16px;color:var(--muted)}
+    .layout{display:grid;grid-template-columns:330px 1fr;gap:18px}
+    .sidebar{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    .main{background:var(--card);padding:12px;border-radius:12px;min-height:70vh}
+    .method{padding:8px;border-radius:8px;margin-bottom:8px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);cursor:pointer}
+    .method.active{outline:2px solid var(--accent)}
+    .small{font-size:13px;color:var(--muted)}
+    .controls{display:flex;gap:8px;margin:10px 0}
+    button{background:var(--accent);border:none;color:#08202a;padding:8px 10px;border-radius:8px;cursor:pointer}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    textarea{width:100%;height:260px;background:var(--glass);border:none;padding:10px;border-radius:8px;color:#e6eef6;resize:vertical}
+    iframe{width:100%;height:320px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:white}
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+    .meta{font-size:13px;color:var(--muted);margin-top:6px}
+    .pill{display:inline-block;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:13px}
+    .timer{font-weight:700;color:var(--accent)}
+    footer{margin-top:12px;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Front‑End amaliy metodlar — demo</h1>
+      <p class="lead">Har bir talaba alohida metodni oʻtkazib beradi — amaliy misollar (HTML/CSS) bilan.</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="small">Metodlar (bosib tanlang):</div>
+      <div id="methods">
+        <div class="method active" data-key="demo"><strong>Demonstratsiya</strong><div class="small">Ko'rsatish orqali o'rganish</div></div>
+        <div class="method" data-key="practice"><strong>Amaliy mashq</strong><div class="small">Vaqtli topshiriq va live preview</div></div>
+        <div class="method" data-key="pair"><strong>Juftlikda ishlash</strong><div class="small">Pair programming simulyatsiyasi</div></div>
+        <div class="method" data-key="project"><strong>Loyiha asosida</strong><div class="small">Mini loyiha shabloni</div></div>
+        <div class="method" data-key="problem"><strong>Muammoli vaziyat</strong><div class="small">Xatoli kodni tuzatish</div></div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="small">Vositalar:</div>
+        <ul class="small">
+          <li>Noutbuk / PC</li>
+          <li>Code editor (VS Code)</li>
+          <li>Brauzer (Chrome)</li>
+          <li>Projektor / ekran (darsda)</li>
+        </ul>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="small">Amaliyot uchun maslahat:</div>
+        <div class="meta">Har bir metod uchun 10–20 daqiqa ajrating. Kod yozganda live preview oynasini tekshirishni unutmang.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="content">
+        <!-- Content loaded by JS -->
+      </div>
+    </main>
+  </div>
+
+  <footer>Demo sahifa — HTML/CSS bilan ishlab chiqilgan. Istalgan metodni tanlab, vazifani bajar va &quot;Yuklab olish&quot; tugmasi bilan faylni ol.</footer>
+
+  <script>
+    const templates = {
+      demo: {
+        title: 'Demonstratsiya: Navbar yaratish (HTML + CSS)',
+        desc: "O'qituvchi/stand-in talaba ekranda navbar ni kod bilan ko'rsatadi. Play tugmasiga bosib kodni ko'rish mumkin.",
+        code: `<!doctype html>\n<html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{font-family:Arial;background:#f3f6fb;padding:20px}nav{display:flex;gap:12px;align-items:center}nav .brand{font-weight:700}nav a{padding:8px 12px;border-radius:6px;text-decoration:none;color:#0f1724}nav a:hover{background:#e6eef6}</style></head><body><nav><div class=\"brand\">MySite</div><a href=\"#\">Home</a><a href=\"#\">About</a><a href=\"#\">Contact</a></nav></body></html>`
+      },
+      practice: {
+        title: 'Amaliy mashq: Button hover effekti',
+        desc: "10 daqiqa ichida tugma yozing: hoverda rang va o'lchami o'zgaradi. Timerni ishga tushuring va jarayonni saqlang.",
+        code: `<!doctype html>\n<html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{display:flex;min-height:100vh;align-items:center;justify-content:center;font-family:Arial}button{background:#06b6d4;border:none;padding:14px 22px;color:#04282a;border-radius:10px;font-weight:700;transition:transform .18s,box-shadow .18s}button:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 8px 20px rgba(0,0,0,0.15)}</style></head><body><button>Hover me</button></body></html>`
+      },
+      pair: {
+        title: 'Pair Programming: Card component (driver/navigator)',
+        desc: 'Bir talaba kod yozadi (Driver), ikkinchisi — nazorat qiladi (Navigator). Role ni almashtirish mumkin.',
+        code: `<!doctype html>\n<html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{font-family:Arial;padding:20px;background:#fbfcfe} .card{width:320px;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06);background:white} h2{margin:0 0 8px} p{color:#334155}</style></head><body><div class=\"card\"><h2>Product</h2><p>Simple card with title and description. Price: <strong>$29</strong></p></div></body></html>`
+      },
+      project: {
+        title: 'Loyiha: 3-sahifali mini sayt — shablon',
+        desc: "Index.html, about.html, contact.html uchun boshlang'ich shablon. Loyihani davom ettirish darsda ko'rsatiladi.",
+        code: `<!doctype html>\n<html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{font-family:Arial;margin:0}header{background:#06b6d4;padding:12px;color:#04282a}main{padding:20px}</style></head><body><header><h1>My Mini Site</h1></header><main><h2>Welcome</h2><p>Bu mini saytda routing va responsive dizayn mashq qilinadi.</p></main></body></html>`
+      },
+      problem: {
+        title: 'Muammo: Xatoli layout (fix it)',
+        desc: "Kodda flex o'rniga noto'g'ri display ishlatilgan — talabalar xatoni tuzatadi.",
+        code: "<!doctype html>\n<html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>/* Bu kodda xatoni toping va to'g'rilang */.row{display:block;gap:20px} .box{background:#06b6d4;color:white;padding:20px;border-radius:8px}</style></head><body><div class=\"row\"><div class=\"box\">Box 1</div><div class=\"box\">Box 2</div></div></body></html>"
+      }
+    }
+
+    const content = document.getElementById('content')
+    const methodsEl = document.getElementById('methods')
+
+    function render(key){
+      const t = templates[key]
+      content.innerHTML = `
+        <div class="row" style="align-items:start">
+          <div class="col" style="max-width:520px">
+            <h2 style="margin:0">${t.title}</h2>
+            <div class="small">${t.desc}</div>
+            <div class="controls">
+              <button id="load">Kodni yuklash</button>
+              <button id="run" class="ghost">Live preview</button>
+              <button id="download" class="ghost">Yuklab olish (.html)</button>
+              <div style="margin-left:auto" class="pill">Metod: <strong style="margin-left:8px">${key}</strong></div>
+            </div>
+
+            <div id="metaArea" class="meta">Kerakli vositalar: Noutbuk, VS Code, Brauzer, Internet (ixtiyoriy)</div>
+
+            <textarea id="editor">${t.code}</textarea>
+            <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+              <div>Timer: <span id="timer" class="timer">00:00</span></div>
+              <button id="startTimer" class="ghost">Start 10m</button>
+              <button id="stopTimer" class="ghost">Stop</button>
+            </div>
+          </div>
+
+          <div class="col">
+            <div style="background:var(--glass);padding:8px;border-radius:8px">
+              <div class="small">Live preview</div>
+              <iframe id="preview"></iframe>
+            </div>
+
+            <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+              <button id="apply">Saqlash va o'zgartirishni ko'rsat</button>
+              <button id="reset" class="ghost">Reset starter</button>
+            </div>
+
+            <div id="pairArea" style="margin-top:10px"></div>
+          </div>
+        </div>
+      `
+
+      const editor = document.getElementById('editor')
+      const preview = document.getElementById('preview')
+      const run = document.getElementById('run')
+      const load = document.getElementById('load')
+      const apply = document.getElementById('apply')
+      const download = document.getElementById('download')
+      const reset = document.getElementById('reset')
+
+      function updatePreview(){ preview.srcdoc = editor.value }
+      run.addEventListener('click', updatePreview)
+      apply.addEventListener('click', updatePreview)
+      load.addEventListener('click', ()=>{editor.value = templates[key].code; updatePreview()})
+      reset.addEventListener('click', ()=>{editor.value = templates[key].code; updatePreview()})
+
+      download.addEventListener('click', ()=>{
+        const blob = new Blob([editor.value], {type:'text/html'})
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url; a.download = key + '.html'; a.click(); URL.revokeObjectURL(url)
+      })
+
+      // Pair area (only for pair method)
+      const pairArea = document.getElementById('pairArea')
+      pairArea.innerHTML = ''
+      if(key === 'pair'){
+        pairArea.innerHTML = `
+          <div class="small">Pair programming — Driver / Navigator</div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button id="roleSwitch">Role: Driver</button>
+            <div class="small" id="who">Hozir: Driver kod yozadi</div>
+          </div>
+        `
+        let driver = true
+        const roleSwitch = document.getElementById('roleSwitch')
+        const who = document.getElementById('who')
+        roleSwitch.addEventListener('click', ()=>{
+          driver = !driver
+          roleSwitch.textContent = 'Role: ' + (driver ? 'Driver' : 'Navigator')
+          who.textContent = driver ? 'Hozir: Driver kod yozadi' : 'Hozir: Navigator maslahat beradi'
+          // visual hint
+          editor.style.border = driver ? '2px solid rgba(6,182,212,0.8)' : '2px dashed rgba(255,255,255,0.06)'
+        })
+      }
+
+      // Simple timer (10 minutes default)
+      let timerInterval = null
+      const timerEl = document.getElementById('timer')
+      document.getElementById('startTimer').addEventListener('click', ()=>{
+        let seconds = 60*10
+        clearInterval(timerInterval)
+        timerEl.textContent = formatTime(seconds)
+        timerInterval = setInterval(()=>{
+          seconds--
+          timerEl.textContent = formatTime(seconds)
+          if(seconds<=0){clearInterval(timerInterval); alert('Vaqt tugadi!')}
+        },1000)
+      })
+      document.getElementById('stopTimer').addEventListener('click', ()=>{clearInterval(timerInterval)})
+
+      function formatTime(s){ if(s<0) s=0; const m = Math.floor(s/60); const ss = s%60; return String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0') }
+
+      // Auto update preview on load
+      updatePreview()
+    }
+
+    // initial render
+    render('demo')
+
+    methodsEl.addEventListener('click', (e)=>{
+      const m = e.target.closest('.method')
+      if(!m) return
+      document.querySelectorAll('.method').forEach(x=>x.classList.remove('active'))
+      m.classList.add('active')
+      const key = m.dataset.key
+      render(key)
+    })
+  </script>
+</body>
+</html>
